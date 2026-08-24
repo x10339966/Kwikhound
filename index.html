@@ -1,0 +1,725 @@
+<title>Grand Opening Board</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style id="page-style">
+  :root{
+    --bg:#F2F5F4;
+    --surface:#FFFFFF;
+    --surface-2:#E9EFED;
+    --surface-3:#F7FAF9;
+    --ink:#172227;
+    --ink-soft:#55666A;
+    --ink-faint:#8B9B9C;
+    --border:#D6DEDC;
+    --border-strong:#BEC9C7;
+    --accent:#0E7C86;
+    --accent-ink:#075058;
+    --accent-soft:#DFF1EF;
+    --lane-a:#0E7C86;
+    --lane-a-soft:#E1F2F1;
+    --lane-b:#8C3B5E;
+    --lane-b-soft:#F3E3EA;
+    --danger:#B23A2E;
+    --danger-soft:#F7E3E0;
+    --warning:#A9782A;
+    --warning-soft:#F3E8D6;
+    --success:#3C8259;
+    --success-soft:#E1EFE6;
+    --shadow:rgba(23,34,39,0.10);
+    --shadow-strong:rgba(23,34,39,0.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0F1618; --surface:#172124; --surface-2:#1D2A2C; --surface-3:#1A2426;
+      --ink:#E7EEEC; --ink-soft:#A9BAB8; --ink-faint:#6F8482;
+      --border:#2A3739; --border-strong:#3A4A4C;
+      --accent:#4FC4BA; --accent-ink:#BFEFE9; --accent-soft:rgba(79,196,186,0.16);
+      --lane-a:#4FC4BA; --lane-a-soft:rgba(79,196,186,0.14);
+      --lane-b:#DB84AA; --lane-b-soft:rgba(219,132,170,0.14);
+      --danger:#E48A78; --danger-soft:rgba(228,138,120,0.16);
+      --warning:#E3C177; --warning-soft:rgba(227,193,119,0.16);
+      --success:#85C79E; --success-soft:rgba(133,199,158,0.16);
+      --shadow:rgba(0,0,0,0.35); --shadow-strong:rgba(0,0,0,0.5);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0F1618; --surface:#172124; --surface-2:#1D2A2C; --surface-3:#1A2426;
+    --ink:#E7EEEC; --ink-soft:#A9BAB8; --ink-faint:#6F8482;
+    --border:#2A3739; --border-strong:#3A4A4C;
+    --accent:#4FC4BA; --accent-ink:#BFEFE9; --accent-soft:rgba(79,196,186,0.16);
+    --lane-a:#4FC4BA; --lane-a-soft:rgba(79,196,186,0.14);
+    --lane-b:#DB84AA; --lane-b-soft:rgba(219,132,170,0.14);
+    --danger:#E48A78; --danger-soft:rgba(228,138,120,0.16);
+    --warning:#E3C177; --warning-soft:rgba(227,193,119,0.16);
+    --success:#85C79E; --success-soft:rgba(133,199,158,0.16);
+    --shadow:rgba(0,0,0,0.35); --shadow-strong:rgba(0,0,0,0.5);
+  }
+
+  *{ box-sizing:border-box; }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size:15px;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+  #app{ max-width:1320px; margin:0 auto; padding:28px 28px 60px; }
+
+  a{ color:var(--accent-ink); }
+  ::selection{ background:var(--accent-soft); color:var(--accent-ink); }
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:4px; }
+
+  .board-header{ margin-bottom:22px; }
+  .header-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  .page-title{
+    font-family:'Fraunces', Georgia, serif;
+    font-optical-sizing:auto;
+    font-weight:600;
+    font-size:clamp(24px,3.2vw,32px);
+    letter-spacing:-0.01em;
+    margin:0;
+    text-wrap:balance;
+    padding:2px 6px; margin-left:-6px;
+    border-radius:8px;
+    min-width:2ch;
+  }
+  .page-title:hover, .page-title:focus{ background:var(--surface-2); outline:none; }
+  .header-stats{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding-top:4px; }
+  .stat-chip{
+    display:inline-flex; align-items:baseline; gap:5px;
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:500;
+    padding:5px 10px; border-radius:20px; border:1px solid var(--border);
+    background:var(--surface); color:var(--ink-soft);
+  }
+  .stat-chip b{ font-size:13.5px; color:var(--ink); font-weight:600; }
+  .stat-chip.stat-warning{ background:var(--warning-soft); border-color:transparent; color:var(--warning); }
+  .stat-chip.stat-warning b{ color:var(--warning); }
+  .stat-chip.stat-danger{ background:var(--danger-soft); border-color:transparent; color:var(--danger); }
+  .stat-chip.stat-danger b{ color:var(--danger); }
+
+  .header-sub{ color:var(--ink-soft); font-size:13.5px; margin:10px 2px 0; max-width:60ch; }
+  .readonly-banner{
+    margin-top:12px; padding:9px 14px; border-radius:8px;
+    background:var(--warning-soft); color:var(--warning);
+    font-size:13px; font-weight:500;
+  }
+
+  .lanes{ display:flex; flex-direction:column; gap:18px; }
+  .lane{
+    background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--lane-a);
+    border-radius:12px; padding:16px 18px 18px;
+  }
+  .lane.lane-b{ border-left-color:var(--lane-b); }
+  .lane-head{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  .lane-dot{ width:10px; height:10px; border-radius:50%; background:var(--lane-a); flex:none; }
+  .lane-b .lane-dot{ background:var(--lane-b); }
+  .lane-name{
+    font-family:'Fraunces', Georgia, serif; font-weight:600; font-size:19px;
+    margin:0; padding:1px 6px; margin-left:-6px; border-radius:6px; text-wrap:balance;
+  }
+  .lane-name:hover, .lane-name:focus{ background:var(--surface-2); outline:none; }
+  .lane-stats{ display:flex; gap:6px; flex-wrap:wrap; margin-left:auto; font-family:'IBM Plex Mono',monospace; }
+  .lane-stat{
+    font-size:11.5px; font-weight:500; color:var(--ink-faint);
+    background:var(--surface-3); border-radius:20px; padding:4px 9px;
+  }
+  .lane-stat-warning{ background:var(--warning-soft); color:var(--warning); }
+  .lane-stat-danger{ background:var(--danger-soft); color:var(--danger); }
+
+  .columns{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; }
+  @media (max-width:920px){ .columns{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .columns{ grid-template-columns:1fr; } }
+
+  .column{
+    background:var(--surface-3); border:1px solid var(--border); border-radius:10px;
+    padding:10px; display:flex; flex-direction:column; gap:8px; min-height:120px;
+  }
+  .column-head{ display:flex; align-items:center; justify-content:space-between; padding:2px 4px 2px; }
+  .column-name{
+    font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink-soft);
+  }
+  .column-blocked .column-name{ color:var(--warning); }
+  .column-done .column-name{ color:var(--success); }
+  .column-count{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-faint);
+    background:var(--surface); border:1px solid var(--border); border-radius:20px;
+    min-width:20px; text-align:center; padding:1px 6px;
+  }
+
+  .card-list{ display:flex; flex-direction:column; gap:8px; min-height:36px; border-radius:8px; transition:background .12s ease, box-shadow .12s ease; }
+  .card-list.drag-over{ background:var(--accent-soft); box-shadow:inset 0 0 0 2px var(--accent); }
+
+  .card{
+    display:flex; gap:9px; background:var(--surface); border:1px solid var(--border);
+    border-radius:9px; padding:10px 11px; cursor:pointer; text-align:left;
+    box-shadow:0 1px 2px var(--shadow); transition:box-shadow .15s ease, transform .15s ease, opacity .15s ease;
+  }
+  .card:hover{ box-shadow:0 4px 14px var(--shadow-strong); transform:translateY(-1px); }
+  .card.dragging{ opacity:.45; }
+  .card-priority-dot{ width:7px; height:7px; border-radius:50%; margin-top:6px; flex:none; background:var(--border-strong); }
+  .priority-high .card-priority-dot{ background:var(--warning); }
+  .priority-urgent .card-priority-dot{ background:var(--danger); }
+  .card-body{ flex:1; min-width:0; }
+  .card-title{ margin:0 0 6px; font-size:13.8px; font-weight:600; line-height:1.35; color:var(--ink); }
+  .card-meta{ display:flex; gap:6px; flex-wrap:wrap; }
+  .chip{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:500;
+    padding:2.5px 7px; border-radius:20px; background:var(--surface-2); color:var(--ink-soft);
+  }
+  .chip-assignee{ background:var(--accent-soft); color:var(--accent-ink); }
+  .chip-due-warning{ background:var(--warning-soft); color:var(--warning); }
+  .chip-due-danger{ background:var(--danger-soft); color:var(--danger); }
+
+  .add-card-input{
+    width:100%; border:1.5px dashed var(--border-strong); background:transparent; color:var(--ink-faint);
+    border-radius:8px; padding:8px 10px; font:inherit; font-size:13px; font-weight:500;
+  }
+  .add-card-input::placeholder{ color:var(--ink-faint); }
+  .add-card-input:focus{ outline:none; border-style:solid; border-color:var(--accent); color:var(--ink); background:var(--surface); }
+
+  .board-footer{ margin-top:20px; padding:0 4px; font-size:12px; color:var(--ink-faint); font-family:'IBM Plex Mono',monospace; }
+
+  dialog#card-modal{
+    border:none; border-radius:14px; padding:0; width:min(560px,92vw);
+    background:var(--surface); color:var(--ink); box-shadow:0 24px 70px var(--shadow-strong);
+  }
+  dialog#card-modal::backdrop{ background:rgba(10,16,17,0.5); }
+  #card-form{ display:flex; flex-direction:column; gap:14px; padding:20px 22px 18px; }
+  .modal-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:2px; }
+  .modal-head h2{ font-family:'Fraunces',Georgia,serif; font-size:19px; font-weight:600; margin:0; }
+  .icon-btn{
+    border:none; background:transparent; color:var(--ink-faint); font-size:20px; line-height:1;
+    cursor:pointer; padding:4px 8px; border-radius:6px;
+  }
+  .icon-btn:hover{ background:var(--surface-2); color:var(--ink); }
+  .field{ display:flex; flex-direction:column; gap:5px; flex:1; min-width:0; }
+  .field-label{ font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-faint); }
+  .field-row{ display:flex; gap:12px; flex-wrap:wrap; }
+  .field input, .field select, .field textarea{
+    font:inherit; font-size:14px; padding:8px 10px; border-radius:7px;
+    border:1px solid var(--border); background:var(--surface-3); color:var(--ink);
+  }
+  .field textarea{ resize:vertical; min-height:64px; font-family:inherit; }
+  .field input:focus, .field select:focus, .field textarea:focus{ outline:none; border-color:var(--accent); background:var(--surface); }
+  .modal-actions{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:4px; }
+  .modal-actions-right{ display:flex; gap:8px; }
+  .btn{ font:inherit; font-size:13.5px; font-weight:600; padding:9px 16px; border-radius:8px; border:1px solid transparent; cursor:pointer; }
+  .btn.primary{ background:var(--accent); color:#fff; }
+  .btn.primary:hover{ background:var(--accent-ink); }
+  .btn.ghost{ background:transparent; border-color:var(--border-strong); color:var(--ink-soft); }
+  .btn.ghost:hover{ background:var(--surface-2); }
+  .btn.danger-ghost{ background:transparent; border-color:transparent; color:var(--danger); padding-left:4px; }
+  .btn.danger-ghost:hover{ background:var(--danger-soft); }
+  .btn.danger-ghost.armed{ background:var(--danger); color:#fff; border-color:var(--danger); }
+</style>
+
+<div id="app"></div>
+
+<script id="board-state" type="application/json">
+{
+  "pageTitle": "Grand Opening Board",
+  "columns": [
+    {"id":"todo","name":"To Do"},
+    {"id":"inprogress","name":"In Progress"},
+    {"id":"blocked","name":"Blocked"},
+    {"id":"done","name":"Done"}
+  ],
+  "lanes": [
+    {"id":"kwikhound","name":"Kwikhound — Green Bay","color":"a"},
+    {"id":"appleton","name":"Kwikhound Appleton Corporation","color":"b"}
+  ],
+  "cards": [
+    {"id":"c1","laneId":"kwikhound","columnId":"done","title":"Lease fully executed","notes":"Signed and countersigned by landlord.","assignee":"Pat","due":"","priority":"normal","order":0},
+    {"id":"c2","laneId":"kwikhound","columnId":"done","title":"Scenthound University enrollment complete","notes":"","assignee":"Pat","due":"","priority":"normal","order":1},
+    {"id":"c3","laneId":"kwikhound","columnId":"inprogress","title":"Health department inspection scheduling","notes":"Waiting on Brown County to confirm a date.","assignee":"Pat","due":"2026-09-02","priority":"high","order":0},
+    {"id":"c4","laneId":"kwikhound","columnId":"inprogress","title":"Hire lead Scent Stylist","notes":"Two candidates interviewed, one callback pending.","assignee":"","due":"2026-09-10","priority":"normal","order":1},
+    {"id":"c13","laneId":"kwikhound","columnId":"inprogress","title":"Fix RingCentral call/text routing hurting pre-sales (case 30503970)","notes":"Katrina & RaeLee can't see all incoming calls/texts. New quality-issue email 8/24 flags repeat impact on pre-sale conversions ahead of the October grand opening.","assignee":"Pat","due":"","priority":"urgent","order":2},
+    {"id":"c5","laneId":"kwikhound","columnId":"blocked","title":"Exterior signage permit approval","notes":"City planning dept says 2-3 more weeks.","assignee":"Pat","due":"2026-08-20","priority":"urgent","order":0},
+    {"id":"c6","laneId":"kwikhound","columnId":"todo","title":"Finalize build-out contractor bids","notes":"","assignee":"","due":"2026-08-29","priority":"normal","order":0},
+    {"id":"c7","laneId":"kwikhound","columnId":"todo","title":"Order retail displays & shelving","notes":"","assignee":"","due":"","priority":"normal","order":1},
+    {"id":"c14","laneId":"kwikhound","columnId":"todo","title":"Submit PDG documents for Pinnacle's 1st payment application","notes":"Requested by Kristen at Pinnacle Construction (8/21) ahead of processing their first payment application.","assignee":"","due":"","priority":"high","order":2},
+    {"id":"c8","laneId":"appleton","columnId":"done","title":"LLC formed & trademark filed with WI DFI","notes":"Accepted by the Wisconsin Dept. of Financial Institutions 8/20.","assignee":"Pat","due":"","priority":"normal","order":0},
+    {"id":"c10","laneId":"appleton","columnId":"done","title":"Signage rights confirmed in lease","notes":"Lease already grants broad signage rights; landlord approval just needs to be exercised reasonably (confirmed by counsel 8/14–15).","assignee":"Pat","due":"","priority":"normal","order":1},
+    {"id":"c9","laneId":"appleton","columnId":"inprogress","title":"Interview groomer candidates","notes":"","assignee":"","due":"2026-09-08","priority":"normal","order":0},
+    {"id":"c15","laneId":"appleton","columnId":"inprogress","title":"Angelini test-fit sign-off call","notes":"Scheduled call with Theresa Angelini & Adam re: schematic test-fit / permitting plans for 3525 E Calumet St.","assignee":"Pat","due":"2026-08-27","priority":"high","order":1},
+    {"id":"c17","laneId":"appleton","columnId":"inprogress","title":"Finalize & execute lease + guaranty","notes":"Final redlines agreed with landlord's counsel 8/21 (Jordan / Sundell Law, Tim / Drifka Group) — confirm signature.","assignee":"Pat","due":"","priority":"normal","order":2},
+    {"id":"c16","laneId":"appleton","columnId":"blocked","title":"Resolve SBA loan lien question (2 personal RE properties)","notes":"Liens required from the start per lender; confirm with Keegan (SBA Source) & Adam White (Meadows Financial) whether this affects getting additional SBA loans.","assignee":"Pat","due":"","priority":"high","order":0},
+    {"id":"c11","laneId":"appleton","columnId":"todo","title":"Confirm site utilities transfer","notes":"","assignee":"","due":"2026-09-01","priority":"normal","order":0},
+    {"id":"c12","laneId":"appleton","columnId":"todo","title":"Set up POS & online booking","notes":"","assignee":"","due":"","priority":"normal","order":1}
+  ]
+}
+</script>
+
+<script id="app-script">
+(function(){
+  'use strict';
+
+  var FONT_URL = "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap";
+  var DEFAULT_TITLE = "Grand Opening Board";
+
+  var MODAL_TEMPLATE =
+    '<dialog id="card-modal" class="card-modal">' +
+      '<form id="card-form">' +
+        '<div class="modal-head"><h2 id="modal-heading">Edit task</h2>' +
+          '<button type="button" class="icon-btn" data-action="close-modal" aria-label="Close">×</button></div>' +
+        '<label class="field"><span class="field-label">Title</span>' +
+          '<input type="text" id="field-title" required maxlength="140"></label>' +
+        '<div class="field-row">' +
+          '<label class="field"><span class="field-label">Lane</span><select id="field-lane"></select></label>' +
+          '<label class="field"><span class="field-label">Stage</span><select id="field-column"></select></label>' +
+        '</div>' +
+        '<div class="field-row">' +
+          '<label class="field"><span class="field-label">Assignee</span>' +
+            '<input type="text" id="field-assignee" maxlength="40" placeholder="Who’s on it"></label>' +
+          '<label class="field"><span class="field-label">Due date</span><input type="date" id="field-due"></label>' +
+          '<label class="field"><span class="field-label">Priority</span>' +
+            '<select id="field-priority">' +
+              '<option value="normal">Normal</option>' +
+              '<option value="high">High</option>' +
+              '<option value="urgent">Urgent</option>' +
+            '</select></label>' +
+        '</div>' +
+        '<label class="field"><span class="field-label">Notes</span>' +
+          '<textarea id="field-notes" rows="3" maxlength="600" placeholder="Details, links, next step…"></textarea></label>' +
+        '<div class="modal-actions">' +
+          '<button type="button" class="btn danger-ghost" id="delete-card-btn" data-action="delete-card">Delete task</button>' +
+          '<div class="modal-actions-right">' +
+            '<button type="button" class="btn ghost" data-action="close-modal">Cancel</button>' +
+            '<button type="submit" class="btn primary">Save</button>' +
+          '</div>' +
+        '</div>' +
+      '</form>' +
+    '</dialog>';
+
+  var state = null;
+  var isReadOnly = false;
+  var saveState = 'idle'; // idle | saving | saved | local | error
+  var draggingId = null;
+  var editingId = null;
+  var deleteArmed = false;
+  var artifactPromise = null;
+  var saveTimer = null;
+
+  function loadInitialState(){
+    var raw = document.getElementById('board-state');
+    var parsed = null;
+    try{ parsed = JSON.parse(raw.textContent); }catch(e){ parsed = null; }
+    if(!parsed || !parsed.cards){
+      parsed = { pageTitle: DEFAULT_TITLE, columns: [], lanes: [], cards: [] };
+    }
+    if(!parsed.pageTitle) parsed.pageTitle = DEFAULT_TITLE;
+    return parsed;
+  }
+
+  function uid(){
+    return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+  }
+
+  function escapeHtml(str){
+    return String(str == null ? '' : str).replace(/[&<>"']/g, function(ch){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch];
+    });
+  }
+
+  function initials(name){
+    var parts = String(name).trim().split(/\s+/).filter(Boolean);
+    if(parts.length === 0) return '';
+    if(parts.length === 1) return parts[0].slice(0,2).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+
+  function todayISO(){
+    var d = new Date();
+    d.setHours(0,0,0,0);
+    return d;
+  }
+
+  function parseISO(s){
+    if(!s) return null;
+    var parts = s.split('-');
+    if(parts.length !== 3) return null;
+    var d = new Date(parseInt(parts[0],10), parseInt(parts[1],10)-1, parseInt(parts[2],10));
+    return d;
+  }
+
+  function fmtDue(s){
+    var d = parseISO(s);
+    if(!d) return '';
+    return d.toLocaleDateString(undefined, { month:'short', day:'numeric' });
+  }
+
+  function isOverdue(card){
+    if(!card.due || card.columnId === 'done') return false;
+    var d = parseISO(card.due);
+    if(!d) return false;
+    return d.getTime() < todayISO().getTime();
+  }
+
+  function dueStatus(card){
+    if(!card.due) return { status:'none', label:'' };
+    if(card.columnId === 'done') return { status:'none', label: fmtDue(card.due) };
+    var d = parseISO(card.due);
+    var today = todayISO();
+    var diffDays = Math.round((d.getTime() - today.getTime()) / 86400000);
+    if(diffDays < 0) return { status:'danger', label: fmtDue(card.due) };
+    if(diffDays <= 3) return { status:'warning', label: fmtDue(card.due) };
+    return { status:'none', label: fmtDue(card.due) };
+  }
+
+  function nextOrder(laneId, columnId){
+    var max = -1;
+    state.cards.forEach(function(c){
+      if(c.laneId === laneId && c.columnId === columnId && c.order > max) max = c.order;
+    });
+    return max + 1;
+  }
+
+  function saveStatusText(){
+    if(isReadOnly) return 'Read-only view';
+    if(saveState === 'saving') return 'Saving…';
+    if(saveState === 'saved') return 'Saved';
+    if(saveState === 'local') return 'Not saved — this view can’t persist changes';
+    if(saveState === 'error') return 'Couldn’t save — will retry on next change';
+    return 'Up to date';
+  }
+
+  function statChip(label, count, tone){
+    var cls = 'stat-chip' + (tone === 'warning' ? ' stat-warning' : tone === 'danger' ? ' stat-danger' : '');
+    return '<span class="' + cls + '"><b>' + count + '</b> ' + escapeHtml(label) + '</span>';
+  }
+
+  function renderCard(card){
+    var due = dueStatus(card);
+    var cls = 'card priority-' + (card.priority || 'normal');
+    var html = '<article class="' + cls + '" draggable="' + (isReadOnly ? 'false' : 'true') + '" data-id="' + card.id + '" tabindex="0" role="button" aria-label="' + escapeHtml(card.title) + '">';
+    html += '<span class="card-priority-dot"></span>';
+    html += '<div class="card-body">';
+    html += '<p class="card-title">' + escapeHtml(card.title) + '</p>';
+    html += '<div class="card-meta">';
+    if(card.assignee) html += '<span class="chip chip-assignee">' + escapeHtml(initials(card.assignee)) + '</span>';
+    if(card.due) html += '<span class="chip chip-due' + (due.status !== 'none' ? ' chip-due-' + due.status : '') + '">' + escapeHtml(due.label) + '</span>';
+    html += '</div></div></article>';
+    return html;
+  }
+
+  function renderColumn(lane, col, laneCards){
+    var cards = laneCards.filter(function(c){ return c.columnId === col.id; })
+      .sort(function(a,b){ return a.order - b.order; });
+    var html = '<div class="column column-' + col.id + '">';
+    html += '<div class="column-head"><span class="column-name">' + escapeHtml(col.name) + '</span><span class="column-count">' + cards.length + '</span></div>';
+    html += '<div class="card-list" data-lane="' + lane.id + '" data-column="' + col.id + '">';
+    cards.forEach(function(c){ html += renderCard(c); });
+    html += '</div>';
+    if(!isReadOnly){
+      html += '<input type="text" class="add-card-input" placeholder="+ Add task" aria-label="Add task to ' + escapeHtml(col.name) + '" data-lane="' + lane.id + '" data-column="' + col.id + '">';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function renderLane(lane){
+    var cards = state.cards.filter(function(c){ return c.laneId === lane.id; });
+    var open = cards.filter(function(c){ return c.columnId !== 'done'; }).length;
+    var blocked = cards.filter(function(c){ return c.columnId === 'blocked'; }).length;
+    var overdue = cards.filter(isOverdue).length;
+    var done = cards.filter(function(c){ return c.columnId === 'done'; }).length;
+    var html = '<section class="lane lane-' + lane.color + '">';
+    html += '<div class="lane-head"><span class="lane-dot"></span>';
+    html += '<h2 class="lane-name" contenteditable="' + (!isReadOnly) + '" data-field="lane-name" data-lane="' + lane.id + '" spellcheck="false">' + escapeHtml(lane.name) + '</h2>';
+    html += '<div class="lane-stats"><span class="lane-stat">' + open + ' open</span>';
+    if(blocked > 0) html += '<span class="lane-stat lane-stat-warning">' + blocked + ' blocked</span>';
+    if(overdue > 0) html += '<span class="lane-stat lane-stat-danger">' + overdue + ' overdue</span>';
+    html += '<span class="lane-stat">' + done + ' done</span></div></div>';
+    html += '<div class="columns">';
+    state.columns.forEach(function(col){ html += renderColumn(lane, col, cards); });
+    html += '</div></section>';
+    return html;
+  }
+
+  function renderApp(){
+    var totalOpen = 0, totalOverdue = 0, totalBlocked = 0;
+    state.cards.forEach(function(c){
+      if(c.columnId !== 'done') totalOpen++;
+      if(c.columnId === 'blocked') totalBlocked++;
+      if(isOverdue(c)) totalOverdue++;
+    });
+    var html = '<header class="board-header">';
+    html += '<div class="header-top">';
+    html += '<h1 class="page-title" contenteditable="' + (!isReadOnly) + '" data-field="page-title" spellcheck="false">' + escapeHtml(state.pageTitle) + '</h1>';
+    html += '<div class="header-stats">' + statChip('open', totalOpen, 'neutral') + statChip('blocked', totalBlocked, totalBlocked > 0 ? 'warning' : 'neutral') + statChip('overdue', totalOverdue, totalOverdue > 0 ? 'danger' : 'neutral') + '</div>';
+    html += '</div>';
+    if(isReadOnly) html += '<div class="readonly-banner">You have view-only access here — changes won’t be saved.</div>';
+    html += '<p class="header-sub">Tracking the road to opening day for both stores. Drag a card between stages, or click one to edit it.</p>';
+    html += '</header><div class="lanes">';
+    state.lanes.forEach(function(lane){ html += renderLane(lane); });
+    html += '</div><footer class="board-footer" id="board-footer">' + escapeHtml(saveStatusText()) + '</footer>';
+    return html;
+  }
+
+  function render(){
+    document.getElementById('app').innerHTML = renderApp();
+  }
+
+  function updateFooter(){
+    var el = document.getElementById('board-footer');
+    if(el) el.textContent = saveStatusText();
+  }
+
+  function buildFullDocument(){
+    var styleText = document.getElementById('page-style').textContent;
+    var scriptText = document.getElementById('app-script').textContent;
+    var jsonStr = JSON.stringify(state).replace(/</g, '\\u003c');
+    var appHtml = renderApp();
+    var parts = [];
+    parts.push('<!doctype html>');
+    parts.push('<html lang="en">');
+    parts.push('<head>');
+    parts.push('<meta charset="UTF-8">');
+    parts.push('<meta name="viewport" content="width=device-width, initial-scale=1">');
+    parts.push('<title>' + escapeHtml(state.pageTitle || DEFAULT_TITLE) + '</title>');
+    parts.push('<link rel="stylesheet" href="' + FONT_URL + '">');
+    parts.push('<style id="page-style">' + styleText + '</style>');
+    parts.push('</head>');
+    parts.push('<body>');
+    parts.push('<div id="app">' + appHtml + '</div>');
+    parts.push('<' + 'script id="board-state" type="application/json">' + jsonStr + '<' + '/script>');
+    parts.push('<' + 'script id="app-script">' + scriptText + '<' + '/script>');
+    parts.push('</body>');
+    parts.push('</html>');
+    return parts.join('\n');
+  }
+
+  function getArtifact(){
+    if(!artifactPromise){
+      artifactPromise = (window.claude && window.claude.use) ? window.claude.use('artifact') : Promise.resolve(null);
+    }
+    return artifactPromise;
+  }
+
+  function scheduleSave(){
+    if(isReadOnly) return;
+    clearTimeout(saveTimer);
+    saveState = 'saving';
+    updateFooter();
+    saveTimer = setTimeout(doSave, 350);
+  }
+
+  function doSave(){
+    getArtifact().then(function(artifact){
+      if(!artifact){
+        saveState = 'local';
+        updateFooter();
+        return;
+      }
+      var html = buildFullDocument();
+      artifact.publish(html).then(function(){
+        saveState = 'saved';
+        updateFooter();
+      }, function(err){
+        var code = err && err.code;
+        if(code === 'conflict'){
+          // another view is already reloading to the winning version
+          return;
+        }
+        if(code === 'not_writer' || code === 'not_granted'){
+          isReadOnly = true;
+          render();
+          return;
+        }
+        saveState = 'error';
+        updateFooter();
+      });
+    });
+  }
+
+  function addCard(laneId, columnId, title){
+    state.cards.push({
+      id: uid(), laneId: laneId, columnId: columnId, title: title,
+      notes: '', assignee: '', due: '', priority: 'normal', order: nextOrder(laneId, columnId)
+    });
+    render();
+    scheduleSave();
+  }
+
+  function openModalFor(id){
+    var card = state.cards.find(function(c){ return c.id === id; });
+    if(!card) return;
+    editingId = id;
+    deleteArmed = false;
+    var laneSel = document.getElementById('field-lane');
+    var colSel = document.getElementById('field-column');
+    laneSel.innerHTML = state.lanes.map(function(l){ return '<option value="' + l.id + '">' + escapeHtml(l.name) + '</option>'; }).join('');
+    colSel.innerHTML = state.columns.map(function(c){ return '<option value="' + c.id + '">' + escapeHtml(c.name) + '</option>'; }).join('');
+    document.getElementById('field-title').value = card.title || '';
+    laneSel.value = card.laneId;
+    colSel.value = card.columnId;
+    document.getElementById('field-assignee').value = card.assignee || '';
+    document.getElementById('field-due').value = card.due || '';
+    document.getElementById('field-priority').value = card.priority || 'normal';
+    document.getElementById('field-notes').value = card.notes || '';
+    resetDeleteButton();
+    var dialog = document.getElementById('card-modal');
+    if(isReadOnly){
+      Array.prototype.forEach.call(document.querySelectorAll('#card-form input, #card-form select, #card-form textarea, #card-form button[type="submit"], #delete-card-btn'), function(el){ el.disabled = true; });
+    }
+    dialog.showModal();
+  }
+
+  function resetDeleteButton(){
+    var btn = document.getElementById('delete-card-btn');
+    btn.textContent = 'Delete task';
+    btn.classList.remove('armed');
+    deleteArmed = false;
+  }
+
+  function saveCardFromModal(){
+    if(!editingId) return;
+    var card = state.cards.find(function(c){ return c.id === editingId; });
+    if(!card) return;
+    var title = document.getElementById('field-title').value.trim();
+    if(!title) return;
+    card.title = title;
+    card.laneId = document.getElementById('field-lane').value;
+    card.columnId = document.getElementById('field-column').value;
+    card.assignee = document.getElementById('field-assignee').value.trim();
+    card.due = document.getElementById('field-due').value;
+    card.priority = document.getElementById('field-priority').value;
+    card.notes = document.getElementById('field-notes').value.trim();
+    document.getElementById('card-modal').close();
+    editingId = null;
+    render();
+    scheduleSave();
+  }
+
+  function deleteCard(id){
+    state.cards = state.cards.filter(function(c){ return c.id !== id; });
+    document.getElementById('card-modal').close();
+    editingId = null;
+    render();
+    scheduleSave();
+  }
+
+  function init(){
+    state = loadInitialState();
+    document.body.insertAdjacentHTML('beforeend', MODAL_TEMPLATE);
+    document.title = state.pageTitle || DEFAULT_TITLE;
+    render();
+    bindEvents();
+  }
+
+  function bindEvents(){
+    var app = document.getElementById('app');
+
+    app.addEventListener('click', function(e){
+      var card = e.target.closest('.card');
+      if(card){ openModalFor(card.getAttribute('data-id')); }
+    });
+
+    app.addEventListener('keydown', function(e){
+      var addInput = e.target.closest('.add-card-input');
+      if(addInput && e.key === 'Enter'){
+        e.preventDefault();
+        var val = addInput.value.trim();
+        if(val){
+          addCard(addInput.getAttribute('data-lane'), addInput.getAttribute('data-column'), val);
+        }
+        return;
+      }
+      var card = e.target.closest('.card');
+      if(card && (e.key === 'Enter' || e.key === ' ')){
+        e.preventDefault();
+        openModalFor(card.getAttribute('data-id'));
+      }
+    });
+
+    app.addEventListener('blur', function(e){
+      var t = e.target;
+      if(!t.matches) return;
+      if(t.matches('[data-field="page-title"]')){
+        var val = t.textContent.replace(/\s+/g,' ').trim() || DEFAULT_TITLE;
+        state.pageTitle = val;
+        document.title = val;
+        scheduleSave();
+      } else if(t.matches('[data-field="lane-name"]')){
+        var laneId = t.getAttribute('data-lane');
+        var lane = state.lanes.find(function(l){ return l.id === laneId; });
+        if(lane){
+          var name = t.textContent.replace(/\s+/g,' ').trim();
+          lane.name = name || lane.name;
+        }
+        render();
+        scheduleSave();
+      }
+    }, true);
+
+    app.addEventListener('dragstart', function(e){
+      var card = e.target.closest('.card');
+      if(!card || isReadOnly){ e.preventDefault(); return; }
+      draggingId = card.getAttribute('data-id');
+      e.dataTransfer.effectAllowed = 'move';
+      try{ e.dataTransfer.setData('text/plain', draggingId); }catch(err){}
+      card.classList.add('dragging');
+    });
+    app.addEventListener('dragend', function(e){
+      var card = e.target.closest('.card');
+      if(card) card.classList.remove('dragging');
+      draggingId = null;
+      Array.prototype.forEach.call(document.querySelectorAll('.card-list.drag-over'), function(el){ el.classList.remove('drag-over'); });
+    });
+    app.addEventListener('dragover', function(e){
+      var list = e.target.closest('.card-list');
+      if(!list || isReadOnly) return;
+      e.preventDefault();
+      list.classList.add('drag-over');
+    });
+    app.addEventListener('dragleave', function(e){
+      var list = e.target.closest('.card-list');
+      if(list && (!e.relatedTarget || !list.contains(e.relatedTarget))) list.classList.remove('drag-over');
+    });
+    app.addEventListener('drop', function(e){
+      var list = e.target.closest('.card-list');
+      if(!list || isReadOnly) return;
+      e.preventDefault();
+      list.classList.remove('drag-over');
+      var id = draggingId;
+      try{ id = e.dataTransfer.getData('text/plain') || draggingId; }catch(err){}
+      if(!id) return;
+      var card = state.cards.find(function(c){ return c.id === id; });
+      if(!card) return;
+      card.laneId = list.getAttribute('data-lane');
+      card.columnId = list.getAttribute('data-column');
+      card.order = nextOrder(card.laneId, card.columnId);
+      render();
+      scheduleSave();
+    });
+
+    var modal = document.getElementById('card-modal');
+    var form = document.getElementById('card-form');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      saveCardFromModal();
+    });
+    modal.addEventListener('click', function(e){
+      var actionEl = e.target.closest('[data-action]');
+      if(!actionEl) return;
+      var action = actionEl.getAttribute('data-action');
+      if(action === 'close-modal'){ modal.close(); }
+      if(action === 'delete-card'){
+        if(!deleteArmed){
+          deleteArmed = true;
+          actionEl.textContent = 'Confirm delete';
+          actionEl.classList.add('armed');
+        } else if(editingId){
+          deleteCard(editingId);
+        }
+      }
+    });
+    modal.addEventListener('close', function(){ resetDeleteButton(); editingId = null; });
+  }
+
+  init();
+})();
+</script>
